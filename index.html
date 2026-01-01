@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        #clock {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #00d2ff;
+        }
+        .date {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+        .search-container {
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        .link-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .link-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            border-color: #00d2ff;
+        }
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock">00:00:00</div>
+    <div class="date" id="date">Loading Date...</div>
+
+    <div class="search-container">
+        <form action="https://www.google.com/search" method="get">
+            <input type="text" name="q" placeholder="Search Google..." required>
+        </form>
+    </div>
+
+    <div class="grid-container">
+        <a href="https://www.facebook.com" target="_blank" class="link-card">
+            <span class="icon">📱</span> Facebook
+        </a>
+        <a href="https://www.messenger.com" target="_blank" class="link-card">
+            <span class="icon">💬</span> Messenger
+        </a>
+        <a href="https://mail.google.com" target="_blank" class="link-card">
+            <span class="icon">📧</span> Gmail
+        </a>
+        <a href="https://www.youtube.com" target="_blank" class="link-card">
+            <span class="icon">📺</span> YouTube
+        </a>
+        <a href="https://chat.google.com" target="_blank" class="link-card">
+            <span class="icon">🤖</span> Gemini/AI
+        </a>
+        <a href="https://web.telegram.org" target="_blank" class="link-card">
+            <span class="icon">✈️</span> Telegram
+        </a>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getHours()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('my-MM', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
